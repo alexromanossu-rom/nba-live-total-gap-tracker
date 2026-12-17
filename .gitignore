@@ -1,0 +1,5 @@
+.env
+.DS_Store
+node_modules/
+.tracker-state.json
+.tracker-state.json.tmp

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "NBA Live Total Gap Tracker",
+  "version": "1.0.0",
+  "description": "Forwards Bet365 in-play updates to the local totals tracker.",
+  "host_permissions": [
+    "http://127.0.0.1:8485/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.bet365.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["hook.js"],
+      "matches": ["https://*.bet365.com/*"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
