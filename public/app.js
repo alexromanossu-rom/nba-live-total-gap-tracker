@@ -28,6 +28,9 @@ elements.toggle.addEventListener("click", async () => {
   await controlBot(currentState?.running ? "stop" : "start");
 });
 
+const testNotificationButton = document.querySelector("#test-notification");
+testNotificationButton.addEventListener("click", sendTestNotification);
+
 document.querySelector("#dismiss-setup").addEventListener("click", () => {
   elements.setupNote.hidden = true;
   localStorage.setItem("setupNoteDismissed", "true");
@@ -70,6 +73,26 @@ async function controlBot(action) {
     requestPending = false;
     elements.toggle.disabled = false;
     await refreshState();
+  }
+}
+
+async function sendTestNotification() {
+  testNotificationButton.disabled = true;
+  testNotificationButton.querySelector("span").textContent = "SENDING";
+  try {
+    const response = await fetch("/api/test-notification", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}"
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error ?? `Request failed (${response.status})`);
+    showToast("Test notification sent. Check your ntfy app.");
+  } catch (error) {
+    showToast(`Couldn't send the ntfy test: ${error.message}`);
+  } finally {
+    testNotificationButton.disabled = false;
+    testNotificationButton.querySelector("span").textContent = "TEST NTFY";
   }
 }
 

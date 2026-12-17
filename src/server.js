@@ -48,18 +48,25 @@ export function startServer({
       return;
     }
 
-    if (request.method === "POST" && ["/api/start", "/api/stop"].includes(url.pathname)) {
+    if (request.method === "POST" && ["/api/start", "/api/stop", "/api/test-notification"].includes(url.pathname)) {
       if (!isLocalOrigin(request)) {
         response.writeHead(403);
         response.end("Local requests only");
         return;
       }
       try {
-        const state = url.pathname === "/api/start" ? await bot.start() : bot.stop();
+        const state = url.pathname === "/api/start"
+          ? await bot.start()
+          : url.pathname === "/api/stop"
+            ? bot.stop()
+            : await bot.testNotification();
         sendJson(response, 200, state);
       } catch (error) {
         console.error(`Bot control failed: ${error.message}`);
-        sendJson(response, 500, { error: "Could not change bot state" });
+        const message = url.pathname === "/api/test-notification"
+          ? error.message
+          : "Could not change bot state";
+        sendJson(response, 500, { error: message });
       }
       return;
     }

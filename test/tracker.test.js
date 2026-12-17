@@ -35,6 +35,30 @@ test("alerts once above 7 points and rearms at 7 or below", async () => {
   }
 });
 
+test("sends a test notification without changing alert state", async () => {
+  const statePath = join(tmpdir(), `nba-gap-${randomUUID()}.json`);
+  const originalFetch = globalThis.fetch;
+  const requests = [];
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url, options });
+    return { ok: true };
+  };
+  try {
+    const tracker = new GapTracker({ topicUrl: "https://ntfy.sh/test", statePath });
+    await tracker.testNotification();
+
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].url, "https://ntfy.sh/test");
+    assert.equal(requests[0].options.headers.Title, "NBA tracker test");
+    assert.match(requests[0].options.body, /Test notification/);
+    assert.deepEqual([...tracker.aboveThreshold], []);
+  } finally {
+    globalThis.fetch = originalFetch;
+    await rm(statePath, { force: true });
+    await rm(`${statePath}.tmp`, { force: true });
+  }
+});
+
 function line(key, total) {
   return { key, teams: key.split("|"), line: total };
 }

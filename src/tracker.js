@@ -50,13 +50,24 @@ export class GapTracker {
   async #notify(bet365, polymarket, gap) {
     const title = `${bet365.teams.join(" vs ")}: NBA total gap ${gap.toFixed(1)}`;
     const message = `Bet365 ${bet365.line.toFixed(1)} | Polymarket ${polymarket.line.toFixed(1)} | gap ${gap.toFixed(1)} points`;
+    await this.#postNotification(title, message);
+    console.log(`Alert sent: ${title}`);
+  }
+
+  async testNotification() {
+    await this.#postNotification(
+      "NBA tracker test",
+      "Test notification: your NBA live total tracker can reach this ntfy topic."
+    );
+  }
+
+  async #postNotification(title, message) {
     const response = await fetch(this.topicUrl, {
       method: "POST",
       headers: { Title: title, "Content-Type": "text/plain; charset=utf-8" },
       body: message
     });
     if (!response.ok) throw new Error(`ntfy returned HTTP ${response.status}`);
-    console.log(`Alert sent: ${title}`);
   }
 
   #save() {

@@ -42,6 +42,7 @@ Optional environment settings:
 - Select the game-total market, not team/player/period totals. When multiple total lines are available, use the offered line whose over/under prices are closest to even on Bet365, and the Polymarket threshold priced closest to 50%.
 - Notify when the absolute difference is **strictly greater than 7 points**.
 - Send one notification on the crossing; re-arm only after the observed gap returns to 7 points or less. State is stored locally in `.tracker-state.json`.
+- Use **Test ntfy** in the dashboard to send a sample notification to your configured topic without affecting alert state.
 - No scores, odds, recommendations, or bets are emitted by the tracker.
 
 The collector intentionally does not copy code from `joe-bring/bet365-scraper` (which has no declared license). It implements a small, original parser for the Bet365 in-play WebSocket event/market records. Bet365 and Polymarket can change their feed formats; if a line is not uniquely recognized, the tracker skips that comparison rather than guessing.

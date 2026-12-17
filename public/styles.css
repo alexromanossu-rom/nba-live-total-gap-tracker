@@ -79,8 +79,10 @@ h1 span { color: var(--mint); }
 .control-foot { height: 37px; display: flex; align-items: center; gap: 7px; border-top: 1px solid var(--line); color: #89969a; font-size: 10px; }
 .control-foot strong { color: #c3d0ca; font-weight: 600; }
 .foot-icon { color: var(--mint); font-size: 17px; line-height: 0; }
-.control-foot-right { margin-left: auto; color: #71817e; font: 500 9px "SFMono-Regular", Consolas, monospace; letter-spacing: .6px; }
-.foot-check { color: var(--mint); font-size: 12px; }
+.test-button { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; padding: 5px 7px; border: 1px solid rgba(164, 246, 198, .13); border-radius: 5px; color: #9eada7; background: rgba(4, 9, 11, .13); font: 500 8px "SFMono-Regular", Consolas, monospace; letter-spacing: .5px; cursor: pointer; transition: color .18s ease, border-color .18s ease, background .18s ease; }
+.test-button:hover:not(:disabled) { color: var(--mint); border-color: rgba(164, 246, 198, .35); background: rgba(164, 246, 198, .06); }
+.test-button:disabled { opacity: .55; cursor: wait; }
+.test-button svg { width: 12px; height: 12px; }
 
 .feed-strip { display: grid; grid-template-columns: 1fr 80px 1fr; align-items: center; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(24, 31, 37, .68); }
 .feed-card { height: 76px; display: flex; align-items: center; gap: 12px; min-width: 0; }

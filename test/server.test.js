@@ -6,6 +6,7 @@ import { startServer } from "../src/server.js";
 test("serves dashboard, local state, bot controls, and the Bet365 receiver", async () => {
   const frames = [];
   const controlCalls = [];
+  let testNotifications = 0;
   let running = false;
   const bot = {
     ingestBet365: async (frame) => frames.push(frame),
@@ -18,6 +19,10 @@ test("serves dashboard, local state, bot controls, and the Bet365 receiver", asy
     stop: () => {
       running = false;
       controlCalls.push("stop");
+      return { running };
+    },
+    testNotification: async () => {
+      testNotifications += 1;
       return { running };
     }
   };
@@ -60,6 +65,14 @@ test("serves dashboard, local state, bot controls, and the Bet365 receiver", asy
     });
     assert.deepEqual(await stopped.json(), { running: false });
     assert.deepEqual(controlCalls, ["start", "stop"]);
+
+    const testNotification = await fetch(`http://127.0.0.1:${port}/api/test-notification`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}"
+    });
+    assert.equal(testNotification.status, 200);
+    assert.equal(testNotifications, 1);
 
     const response = await fetch(`http://127.0.0.1:${port}/bet365`, {
       method: "POST",

@@ -60,6 +60,11 @@ export class TrackerBot {
     return this.snapshot();
   }
 
+  async testNotification() {
+    await this.tracker.testNotification();
+    return this.snapshot();
+  }
+
   async ingestBet365(frame) {
     this.bet365.ingest(frame);
     this.bet365Lines = this.bet365.lines();
