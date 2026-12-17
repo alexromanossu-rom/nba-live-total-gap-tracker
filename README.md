@@ -13,17 +13,20 @@ The ntfy topic is public: anyone who knows its name can subscribe or publish. Us
 
 ## Run
 
-1. Start the local tracker from this directory:
+1. Clone the private repo and start the local app (Node.js 22+ required):
 
    ```sh
+   git clone https://github.com/alexromanossu-rom/nba-live-total-gap-tracker.git
+   cd nba-live-total-gap-tracker
    npm start
    ```
 
-   The receiver binds only to `127.0.0.1:8485`. It discovers active NBA markets through Polymarket's Gamma API and listens for price changes over Polymarket's market WebSocket. The `health` endpoint at `http://127.0.0.1:8485/health` reports whether the local receiver is running.
+   Open `http://127.0.0.1:8485` in your browser. The receiver binds only to your own computer. The dashboard starts with comparisons stopped; use **Start tracker** to discover active NBA markets through Polymarket's Gamma API and listen for price changes over Polymarket's market WebSocket. **Stop tracker** disconnects Polymarket and stops notifications; Bet365 lines can still appear from the open browser tab. The `health` endpoint at `http://127.0.0.1:8485/health` reports whether the local app is running.
 
 2. In Chrome, open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select this repository's `extension` directory.
 
-3. Keep the extension enabled and open Bet365's live/in-play page in that same Chrome profile. The page must remain open to receive Bet365's live WebSocket updates.
+3. Keep the extension enabled and open Bet365's live/in-play page in that same Chrome profile.
+4. On the dashboard, click **Start tracker**. The page must remain open to receive Bet365's live WebSocket updates. Live matchups and the current total from each market appear as the feeds update.
 
 Optional environment settings:
 

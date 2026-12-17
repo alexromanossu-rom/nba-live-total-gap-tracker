@@ -1,4 +1,4 @@
-import { appendFile, readFile, rename, writeFile } from "node:fs/promises";
+import { readFile, rename, writeFile } from "node:fs/promises";
 
 export class GapTracker {
   constructor({ threshold = 7, topicUrl = process.env.NTFY_TOPIC_URL ?? "https://ntfy.sh/nba-gap-tracker", statePath = ".tracker-state.json" } = {}) {

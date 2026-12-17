@@ -38,9 +38,15 @@ export function extractPolymarketLines(events, prices = new Map()) {
 }
 
 export class PolymarketFeed {
-  constructor({ eventsUrl = process.env.POLYMARKET_EVENTS_URL ?? DEFAULT_EVENTS_URL, onUpdate, pollMs = 10_000 }) {
+  constructor({
+    eventsUrl = process.env.POLYMARKET_EVENTS_URL ?? DEFAULT_EVENTS_URL,
+    onUpdate,
+    onStatus,
+    pollMs = 10_000
+  }) {
     this.eventsUrl = eventsUrl;
     this.onUpdate = onUpdate;
+    this.onStatus = onStatus;
     this.pollMs = pollMs;
     this.events = [];
     this.markets = [];
@@ -71,11 +77,15 @@ export class PolymarketFeed {
       const response = await fetch(this.eventsUrl, { headers: { accept: "application/json" } });
       if (!response.ok) throw new Error(`Gamma API returned HTTP ${response.status}`);
       const events = await response.json();
+      if (this.stopped) return;
       this.events = Array.isArray(events) ? events : [];
       this.markets = collectMarkets(this.events);
       this.#connectMarketFeed();
+      this.onStatus?.({ status: "Connected" });
       this.onUpdate?.(this.lines());
     } catch (error) {
+      if (this.stopped) return;
+      this.onStatus?.({ status: "Unavailable", error: error.message });
       console.error(`Polymarket discovery failed: ${error.message}`);
     }
   }
@@ -110,6 +120,7 @@ export class PolymarketFeed {
           if (socket.readyState === WebSocket.OPEN) socket.send("PING");
         }, 10_000);
         this.heartbeatTimer = heartbeatTimer;
+        this.onStatus?.({ status: "Live stream connected" });
       });
       socket.addEventListener("message", (event) => {
         if (this.#updatePrices(String(event.data))) this.onUpdate?.(this.lines());
@@ -117,7 +128,11 @@ export class PolymarketFeed {
       socket.addEventListener("close", () => {
         clearInterval(heartbeatTimer);
         if (this.heartbeatTimer === heartbeatTimer) this.heartbeatTimer = null;
-        if (socket === this.socket) this.#scheduleReconnect();
+        if (this.stopped) return;
+        if (socket === this.socket) {
+          this.onStatus?.({ status: "Reconnecting" });
+          this.#scheduleReconnect();
+        }
       });
       socket.addEventListener("error", () => socket.close());
     } catch (error) {
@@ -145,23 +160,40 @@ export class PolymarketFeed {
     const messages = Array.isArray(payload) ? payload : [payload];
     let changed = false;
     for (const message of messages) {
-      const updates = message.price_changes ?? [message];
-      for (const update of updates) {
-        const tokenId = update.asset_id ?? update.token_id;
-        const bid = Number(update.best_bid);
-        const ask = Number(update.best_ask);
-        const midpoint = Number.isFinite(bid) && Number.isFinite(ask) && bid > 0 && ask > 0
-          ? (bid + ask) / 2
-          : null;
-        const price = midpoint ?? Number(update.price ?? update.last_trade_price);
-        if (tokenId && Number.isFinite(price) && price >= 0 && price <= 1) {
-          this.prices.set(tokenId, price);
-          changed = true;
-        }
+      for (const { tokenId, price } of pricesFromMarketMessage(message)) {
+        this.prices.set(tokenId, price);
+        changed = true;
       }
     }
     return changed;
   }
+}
+
+export function pricesFromMarketMessage(message) {
+  if (message.event_type === "book" || (Array.isArray(message.bids) && Array.isArray(message.asks))) {
+    const bestBid = Math.max(...message.bids.map((level) => Number(level.price)).filter(Number.isFinite));
+    const bestAsk = Math.min(...message.asks.map((level) => Number(level.price)).filter(Number.isFinite));
+    const midpoint = Number.isFinite(bestBid) && Number.isFinite(bestAsk) && bestBid > 0 && bestAsk > 0
+      ? (bestBid + bestAsk) / 2
+      : null;
+    return validPrice(message.asset_id, midpoint) ? [{ tokenId: message.asset_id, price: midpoint }] : [];
+  }
+
+  const updates = message.price_changes ?? [message];
+  return updates.flatMap((update) => {
+    const tokenId = update.asset_id ?? update.token_id;
+    const bid = Number(update.best_bid);
+    const ask = Number(update.best_ask);
+    const midpoint = Number.isFinite(bid) && Number.isFinite(ask) && bid > 0 && ask > 0
+      ? (bid + ask) / 2
+      : null;
+    const price = midpoint ?? Number(update.price ?? update.last_trade_price);
+    return validPrice(tokenId, price) ? [{ tokenId, price }] : [];
+  });
+}
+
+function validPrice(tokenId, price) {
+  return Boolean(tokenId) && Number.isFinite(price) && price >= 0 && price <= 1;
 }
 
 function collectMarkets(events) {

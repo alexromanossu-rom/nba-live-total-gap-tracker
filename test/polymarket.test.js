@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { extractPolymarketLines } from "../src/polymarket.js";
+import { extractPolymarketLines, pricesFromMarketMessage } from "../src/polymarket.js";
 
 test("selects the game total whose live price is closest to even", () => {
   const events = [{
@@ -58,4 +58,13 @@ test("ignores team/player totals and unrelated games", () => {
     line: 210.5,
     source: "polymarket"
   }]);
+});
+
+test("reads a live midpoint from a Polymarket order-book snapshot", () => {
+  assert.deepEqual(pricesFromMarketMessage({
+    event_type: "book",
+    asset_id: "yes-token",
+    bids: [{ price: "0.48", size: "20" }, { price: "0.49", size: "10" }],
+    asks: [{ price: "0.54", size: "12" }, { price: "0.51", size: "18" }]
+  }), [{ tokenId: "yes-token", price: 0.5 }]);
 });

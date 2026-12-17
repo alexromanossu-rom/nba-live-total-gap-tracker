@@ -1,0 +1,219 @@
+:root {
+  color-scheme: dark;
+  --bg: #10151b;
+  --panel: #171e25;
+  --panel-raised: #1b242c;
+  --line: rgba(235, 244, 241, .09);
+  --text: #eef4f1;
+  --muted: #89969a;
+  --faint: #5b686e;
+  --mint: #a4f6c6;
+  --mint-dark: #58ca91;
+  --cyan: #8ddde2;
+  --amber: #ffce8b;
+  --red: #ff917e;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 68% 0%, rgba(58, 117, 104, .11), transparent 35rem),
+    linear-gradient(180deg, #12181e 0%, var(--bg) 62rem);
+}
+
+button, a { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+
+.page-glow { position: fixed; z-index: -1; width: 26rem; height: 26rem; border-radius: 50%; filter: blur(130px); opacity: .09; pointer-events: none; }
+.page-glow-top { top: -17rem; right: 12%; background: #55e1aa; }
+.page-glow-bottom { bottom: -20rem; left: 10%; background: #56a8d1; }
+.shell { max-width: 1160px; margin: 0 auto; padding: 0 42px; }
+
+.topbar { height: 82px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; }
+.brand-mark { width: 34px; height: 34px; color: var(--mint); display: grid; place-items: center; }
+.brand-mark svg { width: 100%; }
+.brand-copy { display: flex; flex-direction: column; line-height: 1; }
+.brand-copy strong { font: 800 17px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -.8px; }
+.brand-copy small { color: #78878b; font: 500 8px "SFMono-Regular", Consolas, monospace; letter-spacing: 1.65px; margin-top: 5px; }
+.topbar-right { display: flex; align-items: center; gap: 17px; }
+.local-badge { display: flex; align-items: center; gap: 7px; color: #9daaa7; font: 500 9px "SFMono-Regular", Consolas, monospace; letter-spacing: .75px; }
+.local-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint-dark); box-shadow: 0 0 10px rgba(88, 202, 145, .5); }
+.version-mark { color: #5e6a70; font: 10px "SFMono-Regular", Consolas, monospace; border-left: 1px solid var(--line); padding-left: 17px; }
+
+.intro { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: 50px; padding: 65px 0 42px; }
+.eyebrow { color: #9eadae; display: flex; align-items: center; gap: 9px; font: 500 9px "SFMono-Regular", Consolas, monospace; letter-spacing: 1.65px; }
+.eyebrow-line { display: inline-block; width: 17px; height: 1px; background: var(--mint-dark); }
+h1 { margin: 18px 0 14px; font: 700 clamp(38px, 5vw, 58px)/1.07 "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -3.1px; }
+h1 span { color: var(--mint); }
+.intro-copy > p { max-width: 405px; margin: 0; color: #9ba8aa; font-size: 13px; line-height: 1.75; }
+.control-card { padding: 19px 21px 0; border: 1px solid rgba(164, 246, 198, .14); border-radius: 13px; background: linear-gradient(145deg, rgba(33, 46, 49, .85), rgba(24, 31, 37, .96)); box-shadow: 0 20px 70px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.025); }
+.control-topline { display: flex; justify-content: space-between; align-items: center; }
+.control-label { color: #7f8d91; font: 500 9px "SFMono-Regular", Consolas, monospace; letter-spacing: 1.25px; }
+.status-chip { display: inline-flex; gap: 7px; align-items: center; color: #9ea9a9; border: 1px solid var(--line); background: rgba(4, 9, 11, .16); border-radius: 99px; padding: 6px 9px; font: 500 9px "SFMono-Regular", Consolas, monospace; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: #78858a; }
+.status-chip.running { color: var(--mint); border-color: rgba(164, 246, 198, .2); }
+.status-chip.running .status-dot { background: var(--mint); box-shadow: 0 0 8px var(--mint-dark); animation: breathe 1.9s ease infinite; }
+.control-main { min-height: 93px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.control-title { font: 600 18px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -.45px; }
+.control-subtitle { margin-top: 5px; color: #89969a; font-size: 11px; }
+.start-button { border: 1px solid rgba(174, 255, 207, .35); background: var(--mint); color: #13231c; border-radius: 8px; padding: 11px 15px; display: inline-flex; gap: 8px; justify-content: center; align-items: center; white-space: nowrap; font-size: 11px; font-weight: 700; cursor: pointer; transition: background .18s ease, transform .18s ease, box-shadow .18s ease; box-shadow: 0 4px 18px rgba(106, 224, 158, .1); }
+.start-button:hover:not(:disabled) { transform: translateY(-1px); background: #bcffda; box-shadow: 0 6px 23px rgba(106, 224, 158, .2); }
+.start-button:disabled { opacity: .45; cursor: wait; }
+.start-button svg { width: 16px; height: 16px; }
+.button-stop { display: none; }
+.start-button.is-running { background: rgba(255, 145, 126, .1); border-color: rgba(255, 145, 126, .32); color: var(--red); box-shadow: none; }
+.start-button.is-running:hover:not(:disabled) { background: rgba(255, 145, 126, .17); }
+.start-button.is-running .button-play { display: none; }
+.start-button.is-running .button-stop { display: block; }
+.control-foot { height: 37px; display: flex; align-items: center; gap: 7px; border-top: 1px solid var(--line); color: #89969a; font-size: 10px; }
+.control-foot strong { color: #c3d0ca; font-weight: 600; }
+.foot-icon { color: var(--mint); font-size: 17px; line-height: 0; }
+.control-foot-right { margin-left: auto; color: #71817e; font: 500 9px "SFMono-Regular", Consolas, monospace; letter-spacing: .6px; }
+.foot-check { color: var(--mint); font-size: 12px; }
+
+.feed-strip { display: grid; grid-template-columns: 1fr 80px 1fr; align-items: center; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(24, 31, 37, .68); }
+.feed-card { height: 76px; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.feed-symbol { flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; font: 800 15px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.bet365-symbol { color: #cffce1; background: linear-gradient(145deg, rgba(84, 191, 131, .23), rgba(36, 102, 74, .19)); border: 1px solid rgba(115, 225, 160, .13); }
+.polymarket-symbol { color: #bbecf2; background: linear-gradient(145deg, rgba(91, 178, 191, .2), rgba(43, 98, 115, .18)); border: 1px solid rgba(113, 207, 220, .12); }
+.feed-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.feed-name { color: #e1e9e5; font: 600 10px "SFMono-Regular", Consolas, monospace; letter-spacing: .9px; }
+.feed-note { overflow: hidden; color: #77868a; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.feed-indicator { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: #78868a; font: 500 8px "SFMono-Regular", Consolas, monospace; letter-spacing: .55px; white-space: nowrap; }
+.feed-indicator > span { width: 5px; height: 5px; border-radius: 50%; background: #77868a; }
+.feed-indicator.connected { color: var(--mint); }
+.feed-indicator.connected > span { background: var(--mint-dark); box-shadow: 0 0 8px rgba(88, 202, 145, .55); }
+.feed-indicator.error { color: var(--amber); }
+.feed-indicator.error > span { background: var(--amber); }
+.feed-link { display: flex; justify-content: center; align-items: center; gap: 6px; color: #647276; }
+.feed-link span { width: 4px; height: 4px; border-radius: 50%; background: #65756e; }
+.feed-link i { width: 31px; border-top: 1px dashed #51615e; }
+
+.monitor-section { padding-top: 42px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 19px; }
+.section-eyebrow { color: #77868a; font-size: 8px; letter-spacing: 1.5px; }
+h2 { display: flex; align-items: center; gap: 10px; margin: 9px 0 0; font: 600 21px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -.55px; }
+.game-count { min-width: 22px; height: 21px; display: inline-grid; place-items: center; border-radius: 6px; color: #b7c4c0; background: rgba(143, 166, 157, .1); font: 500 10px "SFMono-Regular", Consolas, monospace; }
+.updated-label { display: inline-flex; align-items: center; gap: 7px; padding-bottom: 2px; color: #758287; font: 10px "SFMono-Regular", Consolas, monospace; }
+.pulse-tiny { width: 5px; height: 5px; border-radius: 50%; background: #82918b; }
+.pulse-tiny.live { background: var(--mint-dark); box-shadow: 0 0 8px rgba(88, 202, 145, .55); }
+.table-head { display: grid; grid-template-columns: minmax(210px, 1fr) 150px 170px 125px; align-items: center; padding: 0 18px 10px; color: #647277; font: 500 8px "SFMono-Regular", Consolas, monospace; letter-spacing: 1.1px; }
+.table-head span:not(:first-child) { text-align: center; }
+.table-head span:last-child { text-align: right; }
+.game-list { display: flex; flex-direction: column; gap: 9px; }
+.game-row { position: relative; display: grid; grid-template-columns: minmax(210px, 1fr) 150px 170px 125px; align-items: center; min-height: 75px; padding: 11px 18px; border: 1px solid var(--line); border-radius: 9px; background: linear-gradient(100deg, rgba(25, 34, 39, .92), rgba(24, 31, 37, .8)); animation: arrive .35s ease both; }
+.game-row.alert { border-color: rgba(255, 206, 139, .25); background: linear-gradient(100deg, rgba(52, 43, 35, .4), rgba(24, 31, 37, .8)); }
+.matchup { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.live-tag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px; border: 1px solid rgba(255, 145, 126, .17); border-radius: 4px; color: #f0a291; background: rgba(255, 145, 126, .05); font: 500 7px "SFMono-Regular", Consolas, monospace; letter-spacing: .55px; }
+.live-tag > span { width: 4px; height: 4px; border-radius: 50%; background: #ed8c79; box-shadow: 0 0 6px rgba(237, 140, 121, .5); }
+.teams { overflow: hidden; color: #e2ebe6; font: 600 11px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -.1px; text-overflow: ellipsis; white-space: nowrap; }
+.line-value { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.line-value strong { color: #eff5f1; font: 600 18px "SFMono-Regular", Consolas, monospace; letter-spacing: -.8px; }
+.line-value small { color: #758387; font: 8px "SFMono-Regular", Consolas, monospace; letter-spacing: .8px; }
+.line-value.missing strong { color: #526067; }
+.gap-value { justify-self: end; min-width: 71px; display: flex; justify-content: center; align-items: center; gap: 5px; padding: 8px 9px; border: 1px solid rgba(152, 167, 162, .1); border-radius: 6px; color: #aab8b2; background: rgba(4, 10, 11, .16); font: 600 12px "SFMono-Regular", Consolas, monospace; }
+.gap-value small { color: #788681; font-size: 8px; font-weight: 400; }
+.gap-value.alert { color: var(--amber); border-color: rgba(255, 206, 139, .2); background: rgba(255, 206, 139, .06); }
+.gap-value.waiting { color: #637176; }
+.empty-state { min-height: 245px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px 22px; border: 1px dashed rgba(215, 232, 224, .12); border-radius: 9px; background: rgba(23, 30, 36, .34); text-align: center; }
+.empty-state[hidden] { display: none; }
+.empty-court { width: 56px; height: 56px; margin-bottom: 15px; color: rgba(164, 246, 198, .45); }
+.empty-court svg { width: 100%; }
+.empty-state strong { color: #d3ded8; font: 600 13px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.empty-state p { max-width: 335px; margin: 7px 0 0; color: #78868a; font-size: 10px; line-height: 1.7; }
+
+.setup-note { display: flex; align-items: center; gap: 12px; margin-top: 17px; padding: 13px 15px; border: 1px solid rgba(141, 221, 226, .12); border-radius: 8px; background: rgba(33, 57, 61, .19); }
+.setup-note[hidden] { display: none; }
+.setup-icon { flex: 0 0 21px; height: 21px; color: var(--cyan); }
+.setup-icon svg { width: 100%; }
+.setup-note > div:nth-child(2) { display: flex; flex-direction: column; gap: 4px; }
+.setup-note strong { color: #c6d9d7; font: 600 10px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.setup-note span { color: #819395; font-size: 9px; line-height: 1.5; }
+.setup-note code { color: #b4e2dc; font: 9px "SFMono-Regular", Consolas, monospace; }
+.setup-note > button { margin-left: auto; align-self: flex-start; padding: 0 0 0 9px; border: 0; color: #819193; background: none; font-size: 19px; cursor: pointer; }
+.footer { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 10px; margin-top: 39px; padding: 17px 0 22px; border-top: 1px solid var(--line); color: #5f6c70; font: 8px "SFMono-Regular", Consolas, monospace; letter-spacing: .8px; }
+.footer > span:nth-child(2) { text-align: center; }
+.footer a { justify-self: end; color: #748481; text-decoration: none; }
+.footer a:hover { color: var(--mint); }
+.footer-separator { padding: 0 4px; color: #39474a; }
+.toast { position: fixed; right: 23px; bottom: 23px; max-width: min(390px, calc(100vw - 32px)); padding: 12px 15px; transform: translateY(12px); opacity: 0; pointer-events: none; border: 1px solid rgba(255, 145, 126, .28); border-radius: 7px; color: #f3b4a6; background: #242323; box-shadow: 0 14px 40px rgba(0,0,0,.3); font-size: 11px; transition: opacity .2s ease, transform .2s ease; }
+.toast.visible { transform: translateY(0); opacity: 1; }
+
+@keyframes breathe { 50% { opacity: .48; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 760px) {
+  .shell { padding: 0 23px; }
+  .intro { grid-template-columns: 1fr; gap: 25px; padding: 42px 0 30px; }
+  .intro-copy > p { max-width: 500px; }
+  h1 { font-size: 48px; }
+  .control-card { max-width: none; }
+  .feed-strip { grid-template-columns: 1fr 40px 1fr; padding: 0 8px; }
+  .feed-card { gap: 8px; }
+  .feed-symbol { flex-basis: 31px; width: 31px; height: 31px; }
+  .feed-note { max-width: 145px; }
+  .feed-indicator { font-size: 0; gap: 0; }
+  .feed-indicator > span { width: 7px; height: 7px; }
+  .table-head, .game-row { grid-template-columns: minmax(150px, 1fr) 90px 103px 78px; }
+  .table-head { padding-right: 10px; padding-left: 10px; font-size: 7px; letter-spacing: .5px; }
+  .game-row { padding-right: 10px; padding-left: 10px; }
+  .matchup { gap: 7px; }
+  .teams { font-size: 9px; }
+  .live-tag { font-size: 6px; padding: 4px; }
+  .line-value strong { font-size: 15px; }
+  .gap-value { min-width: 66px; padding: 7px 4px; font-size: 10px; }
+}
+
+@media (max-width: 480px) {
+  .shell { padding: 0 16px; }
+  .topbar { height: 68px; }
+  .local-badge { font-size: 0; }
+  .local-dot { width: 7px; height: 7px; }
+  .version-mark { padding-left: 11px; }
+  .intro { padding-top: 35px; }
+  h1 { font-size: 43px; letter-spacing: -2.5px; }
+  .intro-copy > p { font-size: 12px; }
+  .control-card { padding-right: 14px; padding-left: 14px; }
+  .control-title { font-size: 16px; }
+  .control-subtitle { max-width: 185px; font-size: 10px; }
+  .start-button { padding: 10px; font-size: 10px; }
+  .feed-strip { grid-template-columns: minmax(0, 1fr) 19px minmax(0, 1fr); padding: 0 6px; }
+  .feed-card { gap: 6px; }
+  .feed-symbol { flex-basis: 27px; width: 27px; height: 27px; font-size: 12px; }
+  .feed-name { font-size: 8px; letter-spacing: .45px; }
+  .feed-note { max-width: 100px; font-size: 8px; }
+  .feed-link { gap: 3px; }
+  .feed-link i { width: 7px; }
+  .monitor-section { padding-top: 34px; }
+  .section-heading { align-items: start; gap: 8px; }
+  h2 { font-size: 18px; }
+  .updated-label { padding-top: 18px; font-size: 8px; }
+  .table-head, .game-row { grid-template-columns: minmax(117px, 1fr) 68px 77px 61px; }
+  .table-head { padding-right: 5px; padding-left: 5px; font-size: 6px; }
+  .game-row { min-height: 70px; padding: 8px 5px; }
+  .matchup { gap: 5px; }
+  .teams { font-size: 8px; }
+  .live-tag { gap: 3px; padding: 3px; font-size: 5px; letter-spacing: .2px; }
+  .line-value strong { font-size: 13px; }
+  .line-value small { font-size: 7px; }
+  .gap-value { min-width: 57px; gap: 3px; padding: 7px 3px; font-size: 9px; }
+  .gap-value small { font-size: 7px; }
+  .footer { grid-template-columns: 1fr auto; font-size: 7px; }
+  .footer > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; text-align: left; }
+  .footer a { grid-column: 2; grid-row: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
